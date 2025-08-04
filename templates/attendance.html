@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">📋 Teacher Attendance</h4>
+        </div>
+        <div class="card-body">
+
+            <div class="d-flex flex-column flex-md-row gap-3 mb-4">
+                <form method="post" action="{% url 'teacher_check_in' %}">
+                    {% csrf_token %}
+                    <button class="btn btn-success btn-lg w-100">Check In</button>
+                </form>
+
+                <form method="post" action="{% url 'teacher_check_out' %}">
+                    {% csrf_token %}
+                    <button class="btn btn-danger btn-lg w-100">Check Out</button>
+                </form>
+            </div>
+
+            {% if today_record %}
+                <div class="card mt-3">
+                    <div class="card-body">
+                        <h5 class="card-title">🗓️ Today's Record</h5>
+                        <p><strong>Date:</strong> {{ today_record.date }}</p>
+                        <p><strong>Check-in Time:</strong> {{ today_record.check_in_time|default:"--" }}</p>
+                        <p><strong>Check-out Time:</strong> {{ today_record.check_out_time|default:"--" }}</p>
+                        <p><strong>Status:</strong> 
+                            {% if today_record.status == "Present" %}
+                                <span class="badge bg-success">Present</span>
+                            {% elif today_record.status == "Absent" %}
+                                <span class="badge bg-danger">Absent</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ today_record.status }}</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            {% else %}
+                <div class="alert alert-info mt-4">
+                    No attendance record for today yet.
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - {{ request.user.username }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: #343a40;
+            color: white;
+            position: fixed;
+            height: 100%;
+            overflow-y: auto;
+            padding: 20px 15px;
+        }
+        .sidebar h4 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .sidebar .nav-link {
+            color: white;
+            padding: 10px 15px;
+            display: block;
+            border-radius: 5px;
+        }
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link:focus {
+            background-color: #495057;
+            text-decoration: none;
+        }
+        .sidebar .collapse .nav-link {
+            padding-left: 30px;
+            font-size: 0.95rem;
+        }
+        .sidebar .dropdown-toggle::after {
+            float: right;
+            margin-top: 6px;
+        }
+        .content {
+            margin-left: 250px;
+            padding: 30px;
+            background-color: #f8f9fa;
+            flex-grow: 1;
+        }
+        .card-title {
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h4>Admin Panel</h4>
+    <hr class="bg-light">
+
+    <ul class="nav flex-column">
+        <li class="nav-item">
+            <a href="{% url 'admin_dashboard' %}" class="nav-link">🏠 Dashboard</a>
+        </li>
+
+        <!-- Teachers -->
+        <li class="nav-item">
+            <a class="nav-link dropdown-toggle" data-bs-toggle="collapse" href="#teachersCollapse" role="button" aria-expanded="false">
+                👨‍🏫 Teachers
+            </a>
+            <div class="collapse" id="teachersCollapse">
+                <a href="{% url 'add_teacher' %}" class="nav-link">➕ Add Teacher</a>
+                <a href="{% url 'view_teachers' %}" class="nav-link">👁️ View Teachers</a>
+                <a href="#" class="nav-link">✏️ Edit Teacher</a>
+            </div>
+        </li>
+
+        <!-- Students -->
+        <li class="nav-item">
+            <a class="nav-link dropdown-toggle" data-bs-toggle="collapse" href="#studentsCollapse" role="button" aria-expanded="false">
+                👨‍🎓 Students
+            </a>
+            <div class="collapse" id="studentsCollapse">
+                <a href="{% url 'add_student' %}" class="nav-link">➕ Add Student</a>
+                <a href="{% url 'view_students' %}" class="nav-link">👁️ View Students</a>
+            </div>
+        </li>
+
+        <!-- Courses -->
+        <li class="nav-item">
+            <a class="nav-link dropdown-toggle" data-bs-toggle="collapse" href="#coursesCollapse" role="button" aria-expanded="false">
+                📚 Courses
+            </a>
+            <div class="collapse" id="coursesCollapse">
+                <a href="{% url 'course_list' %}" class="nav-link">📄 View Courses</a>
+                <a href="#" class="nav-link">🛠️ Manage Courses</a>
+            </div>
+        </li>
+
+        <!-- Fee Structure -->
+        <li class="nav-item">
+            <a href="{% url 'manage_fee_structure' %}" class="nav-link">💰 Fee Structure</a>
+        </li>
+
+        <!-- Attendance -->
+        <li class="nav-item">
+            <a href="{% url 'admin_attendance' %}" class="nav-link">📝 Attendance</a>
+        </li>
+
+        <!-- Logout -->
+        <li class="nav-item mt-3">
+            <a href="{% url 'logout' %}" class="nav-link text-danger">🚪 Logout</a>
+        </li>
+    </ul>
+</div>
+
+<!-- Main Content -->
+<div class="content">
+    <div class="container-fluid">
+        <h2 class="mb-4">Welcome, {{ request.user.username }}</h2>
+
+        <!-- Stats Row -->
+        <div class="row g-4 mb-4">
+            <!-- Total Teachers -->
+            <div class="col-md-4">
+                <div class="card text-center shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title">👨‍🏫 Total Teachers</h5>
+                        <h2 class="card-text text-primary">{{ teacher_count }}</h2>
+                        <a href="{% url 'view_teachers' %}" class="btn btn-outline-primary btn-sm">View Teachers</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teachers Present -->
+            <div class="col-md-4">
+                <div class="card text-center shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title">✅ Teachers Present Today</h5>
+                        <h2 class="card-text text-success">{{ present_teacher_count }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teachers Absent -->
+            <div class="col-md-4">
+                <div class="card text-center shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title">❌ Teachers Absent Today</h5>
+                        <h2 class="card-text text-danger">{{ absent_teacher_count }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Students -->
+            <div class="col-md-4">
+                <div class="card text-center shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title">👨‍🎓 Total Students</h5>
+                        <h2 class="card-text text-success">{{ student_count }}</h2>
+                        <a href="{% url 'view_students' %}" class="btn btn-outline-success btn-sm">View Students</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Class-wise Count Table -->
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title">📊 Class-wise Student Count</h5>
+                        <table class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Class (Grade)</th>
+                                    <th>Student Count</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in classwise_counts %}
+                                    <tr>
+                                        <td>{{ item.Grade }}</td>
+                                        <td>{{ item.count }}</td>
+                                    </tr>
+                                {% empty %}
+                                    <tr>
+                                        <td colspan="2">No students found.</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+ 

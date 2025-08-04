@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Admin Dashboard</h2>
+    <div class="row">
+
+        <!-- Teacher Count Card -->
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title">👨‍🏫 Total Teachers</h5>
+                    <h2 class="card-text text-primary">{{ teacher_count }}</h2>
+                    <a href="{% url 'view_teachers' %}" class="btn btn-outline-primary btn-sm">View Teachers</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Courses Count Card -->
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title">📚 Total Courses</h5>
+                    <h2 class="card-text text-success">{{ course_count }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add More Cards if Needed -->
+    </div>
+</div>
+{% endblock %}

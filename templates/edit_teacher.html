@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Edit Teacher{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow-sm rounded-4">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Edit Teacher – {{ teacher.full_name }}</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit" class="btn btn-success w-100 mt-2">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+
+            <a href="{% url 'view_teachers' %}" class="btn btn-link mt-3">⬅ Back to Teacher List</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
